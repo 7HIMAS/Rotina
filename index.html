@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página caber na tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Rotina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- Menu principal: troca entre as três telas -->
+    <nav class="abas" aria-label="Telas do app">
+      <button type="button" id="aba-hoje" class="ativa">Hoje</button>
+      <button type="button" id="aba-resumo">Resumo</button>
+      <button type="button" id="aba-editar">Editar</button>
+    </nav>
+
+    <!-- ========== TELA 1: HOJE ========== -->
+    <section id="tela-hoje">
+      <header>
+        <p id="data"></p>
+        <h1>Minha Rotina</h1>
+        <p id="qual-rotina"></p>
+
+        <!-- Barra de progresso do dia -->
+        <div id="progresso">
+          <div class="barra"><div id="preenchido"></div></div>
+          <p id="contagem"></p>
+        </div>
+      </header>
+
+      <!-- Aparece quando ainda não existe rotina para hoje -->
+      <div id="vazio-hoje" class="vazio">
+        <p id="texto-vazio-hoje"></p>
+        <button type="button" id="ir-editar" class="botao">Montar agora</button>
+      </div>
+
+      <ul id="lista-hoje"></ul>
+    </section>
+
+    <!-- ========== TELA 2: RESUMO ========== -->
+    <section id="tela-resumo" hidden>
+      <h1>Resumo</h1>
+      <p class="ajuda">Quanto você cumpriu da sua rotina. Dias em que o app não foi aberto ou que não tinham rotina não entram na conta.</p>
+
+      <div class="segmentos" id="periodos">
+        <button type="button" data-dias="7">Últimos 7 dias</button>
+        <button type="button" data-dias="30">Últimos 30 dias</button>
+      </div>
+
+      <p id="vazio-resumo" class="vazio">Ainda não há dados. Abra a tela Hoje com uma rotina montada e marque as tarefas conforme for fazendo.</p>
+
+      <div id="conteudo-resumo">
+        <div id="resumo-geral" class="cartao"></div>
+
+        <h2>Por dia</h2>
+        <div id="grafico-dias" class="grafico"></div>
+
+        <h2>Por categoria</h2>
+        <ul id="lista-categorias" class="categorias"></ul>
+      </div>
+    </section>
+
+    <!-- ========== TELA 3: EDITAR ROTINAS ========== -->
+    <section id="tela-editar" hidden>
+      <h1>Editar rotinas</h1>
+      <p class="ajuda">1) Escolha o tipo de dia. 2) Escolha o mês. 3) Monte a lista.</p>
+
+      <!-- Passo 1: tipo de dia -->
+      <div class="segmentos" id="tipos">
+        <button type="button" data-tipo="semana">Dias de semana</button>
+        <button type="button" data-tipo="fim">Fim de semana</button>
+      </div>
+
+      <!-- Passo 2: abinhas dos meses (criadas pelo app.js) -->
+      <div class="meses" id="meses"></div>
+
+      <!-- Passo 3: a lista daquele mês e tipo de dia -->
+      <h2 id="titulo-edicao"></h2>
+
+      <form id="form-tarefa">
+        <input type="time" id="hora" aria-label="Horário (opcional)">
+        <input type="text" id="texto" placeholder="Nova tarefa" aria-label="Tarefa" required>
+        <select id="categoria" aria-label="Categoria"></select>
+        <button type="submit" class="botao">Adicionar</button>
+      </form>
+
+      <!-- Só aparece quando a lista está vazia e outro mês já tem rotina -->
+      <div id="copiar">
+        <label for="origem">Copiar de:</label>
+        <select id="origem"></select>
+        <button type="button" id="btn-copiar" class="botao secundario">Copiar</button>
+      </div>
+
+      <!-- Blocos prontos: grupos de tarefas para adicionar de uma vez -->
+      <details id="blocos">
+        <summary>Blocos prontos</summary>
+        <p class="ajuda">Escolha o horário de início e adicione o bloco inteiro à lista deste mês e tipo de dia. Depois você pode apagar ou trocar a categoria de qualquer tarefa.</p>
+        <div id="lista-blocos"></div>
+      </details>
+
+      <p id="aviso-bloco" class="aviso" aria-live="polite" hidden></p>
+
+      <p id="vazio-editar" class="vazio">Esta lista está vazia. Adicione a primeira tarefa acima.</p>
+
+      <ul id="lista-editar"></ul>
+
+      <!-- Categorias: crie as suas para classificar as tarefas -->
+      <h2>Categorias</h2>
+      <p class="ajuda">Usadas para classificar as tarefas e montar o resumo. Apagar uma categoria deixa as tarefas dela sem categoria.</p>
+      <ul id="lista-cats-edicao" class="chips"></ul>
+      <form id="form-categoria">
+        <input type="text" id="nova-categoria" placeholder="Nova categoria" aria-label="Nova categoria" required>
+        <button type="submit" class="botao secundario">Criar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

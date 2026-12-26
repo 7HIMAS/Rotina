@@ -1,0 +1,700 @@
+/* Cores em um só lugar: para mudar o visual, mexa aqui */
+:root {
+  --fundo: #0e1317;
+  --cartao: #182028;
+  --borda: #26313b;
+  --texto: #e8eaed;
+  --texto-suave: #8d99a6;
+  --destaque: #3ddc84;
+  --destaque-escuro: #0e2a1a;
+  --perigo: #ef7b7b;
+  --aviso: #f0b44c;
+  --aviso-fundo: #2e2410;
+}
+
+/* Tema claro automático, se o celular estiver no modo claro */
+@media (prefers-color-scheme: light) {
+  :root {
+    --fundo: #f3f6f4;
+    --cartao: #ffffff;
+    --borda: #dde5e0;
+    --texto: #1a2420;
+    --texto-suave: #5f6d66;
+    --destaque: #1f9d57;
+    --destaque-escuro: #e3f5ea;
+    --perigo: #d64545;
+    --aviso: #a86508;
+    --aviso-fundo: #fdf0d8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Faz os campos nativos (como o relógio) acompanharem o tema */
+:root {
+  color-scheme: dark light;
+}
+
+/* O atributo "hidden" sempre esconde, mesmo com outros estilos */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Menu principal (Hoje / Editar) ---------- */
+.abas,
+.segmentos {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+}
+
+.abas button,
+.segmentos button {
+  flex: 1;
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.abas button.ativa,
+.segmentos button.ativa {
+  background: var(--destaque);
+  color: #06210f;
+}
+
+/* ---------- Cabeçalho da tela Hoje ---------- */
+header {
+  margin-bottom: 20px;
+}
+
+#data {
+  margin: 0 0 4px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  margin: 20px 0 12px;
+  font-size: 1.2rem;
+}
+
+#qual-rotina {
+  margin: 0 0 16px;
+  color: var(--destaque);
+  font-weight: 600;
+}
+
+.ajuda {
+  margin: 0 0 16px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Barra de progresso */
+.barra {
+  height: 10px;
+  background: var(--borda);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#preenchido {
+  height: 100%;
+  width: 0;
+  background: var(--destaque);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+#contagem {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- Abinhas dos meses ---------- */
+.meses {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.meses button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+.meses button.ativa {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #06210f;
+}
+
+/* Pontinho: este mês já tem tarefas neste tipo de dia */
+.meses button.tem::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: var(--destaque);
+  border-radius: 50%;
+}
+
+.meses button.ativa.tem::after {
+  background: #06210f;
+}
+
+/* ---------- Formulário ---------- */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+input[type="time"],
+input[type="text"],
+select {
+  font: inherit;
+  padding: 12px;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 150px;
+}
+
+input[type="time"]:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: 2px solid var(--destaque);
+  outline-offset: 1px;
+}
+
+.botao {
+  padding: 12px 18px;
+  font-weight: 700;
+  color: #06210f;
+  background: var(--destaque);
+  border: none;
+  border-radius: 10px;
+}
+
+.botao.secundario {
+  color: var(--texto);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+}
+
+/* Caixa "Copiar de" */
+#copiar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Mensagens de lista vazia ---------- */
+.vazio {
+  padding: 24px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 2px dashed var(--borda);
+  border-radius: 16px;
+}
+
+.vazio p {
+  margin: 0 0 14px;
+}
+
+/* ---------- Listas de tarefas ---------- */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  transition: opacity 0.2s ease;
+}
+
+/* Checkbox redondo personalizado */
+li input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--texto-suave);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+li input[type="checkbox"]:checked {
+  background: var(--destaque);
+  border-color: var(--destaque);
+}
+
+li input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid #06210f;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Horário em formato de etiqueta */
+.hora {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--destaque);
+  background: var(--destaque-escuro);
+  border-radius: 99px;
+}
+
+.hora:empty {
+  display: none;
+}
+
+.texto {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Tarefa feita */
+li.feito {
+  opacity: 0.6;
+}
+
+li.feito .texto {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+/* Etiqueta pequena acima do texto: AGORA, A SEGUIR, ATRASADA */
+.etiqueta {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--texto-suave);
+}
+
+/* Tarefa da hora atual: contorno verde e fundo suave */
+li.agora {
+  background: var(--destaque-escuro);
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 1px var(--destaque);
+}
+
+li.agora .etiqueta {
+  color: var(--destaque);
+}
+
+li.agora .hora {
+  color: #06210f;
+  background: var(--destaque);
+}
+
+/* Próxima tarefa: contorno tracejado */
+li.proxima {
+  border-style: dashed;
+  border-color: var(--texto-suave);
+}
+
+/* Tarefa pendente de um horário que já passou */
+li.atrasada .hora {
+  color: var(--aviso);
+  background: var(--aviso-fundo);
+}
+
+li.atrasada .etiqueta {
+  color: var(--aviso);
+}
+
+.apagar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+  color: var(--perigo);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+}
+
+.apagar:hover {
+  background: var(--fundo);
+}
+
+/* ---------- Categorias ---------- */
+.bolinha {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+/* Etiqueta da categoria dentro da tarefa */
+.cat {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+#categoria {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+/* Linha da tarefa na tela de edição: texto em cima, categoria embaixo */
+.coluna-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cat-select {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  border-radius: 8px;
+}
+
+/* Lista de categorias na edição */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px 6px 6px 12px;
+  margin: 0;
+  border-radius: 99px;
+  font-size: 0.9rem;
+}
+
+.chip-apagar {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  font-size: 0.8rem;
+  color: var(--perigo);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+}
+
+#form-categoria {
+  margin-top: 4px;
+}
+
+#nova-categoria {
+  flex: 1;
+}
+
+/* ---------- Tela de resumo ---------- */
+.cartao {
+  padding: 18px 16px;
+  margin-bottom: 8px;
+  text-align: center;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.cartao .grande {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--destaque);
+}
+
+.cartao .detalhe {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+/* Gráfico de colunas: um dia por coluna */
+.grafico {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 190px;
+  padding: 12px 10px 8px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.grafico.compacto {
+  gap: 2px;
+}
+
+.coluna {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.coluna .valor {
+  height: 1.1em;
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+}
+
+.coluna .area {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.barra-dia {
+  width: 100%;
+  background: var(--destaque);
+  border-radius: 6px 6px 2px 2px;
+  opacity: 0.75;
+}
+
+.grafico.compacto .barra-dia {
+  border-radius: 3px 3px 1px 1px;
+}
+
+.coluna.hoje .barra-dia {
+  opacity: 1;
+}
+
+/* Dia sem registro: só um tracinho cinza */
+.barra-dia.sem-dado {
+  height: 3px;
+  background: var(--borda);
+  opacity: 1;
+}
+
+.coluna .rotulo {
+  height: 1.2em;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.coluna.hoje .rotulo {
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+/* Linhas por categoria */
+.categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linha-cat {
+  display: block;
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.linha-cat-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.linha-cat-nome {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.linha-cat-numeros {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.barra-cor {
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* ---------- Blocos prontos ---------- */
+details {
+  margin-bottom: 16px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+summary {
+  padding: 14px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details[open] summary {
+  border-bottom: 1px solid var(--borda);
+}
+
+details .ajuda {
+  margin: 12px 16px;
+}
+
+#lista-blocos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.bloco {
+  padding: 14px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+}
+
+.bloco-nome {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.bloco-descricao {
+  margin: 2px 0 10px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.bloco-previa {
+  margin-bottom: 12px;
+}
+
+.passo {
+  padding: 3px 0;
+  font-size: 0.92rem;
+}
+
+.passo-hora {
+  display: inline-block;
+  min-width: 3.6em;
+  font-weight: 700;
+  color: var(--destaque);
+}
+
+.bloco-rodape {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--texto-suave);
+}
+
+.bloco-rodape input[type="time"] {
+  padding: 8px;
+}
+
+.bloco-rodape .botao {
+  margin-left: auto;
+  padding: 10px 16px;
+}
+
+/* Mensagem depois de adicionar um bloco */
+.aviso {
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  color: var(--destaque);
+  background: var(--destaque-escuro);
+  border: 1px solid var(--destaque);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
